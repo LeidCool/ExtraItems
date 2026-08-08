@@ -1,0 +1,67 @@
+buildscript {
+    repositories {
+        maven {
+            name = "forge"
+            url = "https://maven.minecraftforge.net/"
+        }
+    }
+    dependencies {
+        classpath 'com.anatawa12.forge:ForgeGradle:1.2-1.1.+'
+    }
+}
+
+plugins {
+    id 'java'
+    id 'idea'
+}
+
+apply plugin: 'forge'
+
+group = 'com.leidcool'
+version = '1.0.0'
+
+minecraft {
+    version = "1.7.10-10.13.4.1614-1.7.10"
+    runDir = "run"
+}
+
+dependencies {
+    implementation fileTree(includes: ["*.jar"], dir: "libs")
+}
+
+compileJava {
+    options.encoding = "UTF-8"
+    sourceCompatibility = targetCompatibility = '1.8'
+}
+
+sourceCompatibility = targetCompatibility = '1.8'
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+
+    inputs.property "version", project.version
+    inputs.property "mcversion", project.minecraft.version
+
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version':project.version, 'mcversion':project.minecraft.version
+    }
+
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
+
+idea {
+    module {
+        inheritOutputDirs = false
+        outputDir = file('build/classes/main/')
+        excludeDirs += file('run')
+    }
+}
+
+sourceSets {
+    main {
+        output.setResourcesDir("build/classes/java/main/")
+    }
+}
