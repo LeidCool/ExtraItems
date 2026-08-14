@@ -1,23 +1,21 @@
 package com.leidcool.extraitems;
 
-import cpw.mods.fml.common.Mod;
-import cpw.mods.fml.common.Mod.EventHandler;
-import cpw.mods.fml.common.SidedProxy;
-import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLPostInitializationEvent;
-import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import com.leidcool.extraitems.common.proxy.CommonProxy;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.Mod.EventHandler;
+import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-import static com.leidcool.extraitems.ExtraItems.*;
-
-@Mod(modid = MOD_ID, dependencies = MOD_DEPENDENCIES, version = MOD_VERSION, name = MOD_NAME)
+@Mod(modid = ExtraItems.MOD_ID, name = ExtraItems.MOD_NAME, version = ExtraItems.MOD_VERSION, dependencies = ExtraItems.MOD_DEPENDENCIES)
 public class ExtraItems {
     public static final String MOD_ID = "extraitems";
     public static final String MOD_NAME = "ExtraItems";
     public static final String MOD_VERSION = "1.0.0";
-    public static final String MOD_DEPENDENCIES = "required-after:Avaritia;";
+    public static final String MOD_DEPENDENCIES = "required-after:avaritia;";
 
-    @Mod.Instance
+    @Mod.Instance(MOD_ID)
     public static ExtraItems instance;
 
     @SidedProxy(

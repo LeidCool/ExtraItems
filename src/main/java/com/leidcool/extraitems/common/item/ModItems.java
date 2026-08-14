@@ -1,26 +1,22 @@
 package com.leidcool.extraitems.common.item;
 
-import com.leidcool.extraitems.client.render.RenderTransparentItem;
 import com.leidcool.extraitems.common.item.base.ItemBase;
-import com.leidcool.extraitems.common.item.base.ItemBaseWithShadow;
-import com.leidcool.extraitems.common.item.base.ItemEternalSingularity;
-import cpw.mods.fml.common.Loader;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import fox.spiteful.avaritia.render.CosmicItemRenderer;
-import fox.spiteful.avaritia.render.FancyHaloRenderer;
 import net.minecraft.item.Item;
-import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.fml.common.Loader;
 
 public class ModItems {
 
-    public static ItemBaseWithShadow demon_catalyst;
-    public static ItemBaseWithShadow heavenly_catalyst;
-    public static ItemBaseWithShadow neutron_star;
+    public static Item demon_catalyst;
+    public static Item heavenly_catalyst;
+    public static Item neutron_star;
+    public static Item catalyst_light;
+    public static Item catalyst_night;
+    public static ItemSingularity SINGULARITY;
+
     public static Item natural_matter;
     public static Item heavenly_matter;
-    public static ItemBase cosmic_matter;
-    public static ItemBase infinite_matter;
+    public static Item cosmic_matter;
+    public static Item infinite_matter;
     public static Item adv_core;
     public static Item hyb_core;
     public static Item ult_core;
@@ -75,9 +71,6 @@ public class ModItems {
     public static Item rune_thaum0;
     public static Item rune_thaum1;
     public static Item rune_thaum2;
-    public static ItemBaseWithShadow catalyst_light;
-    public static ItemBaseWithShadow catalyst_night;
-    public static ItemSingularity SINGULARITY;
     public static Item stew_ingot;
     public static Item poseidon_ingot;
     public static Item gefest_ingot;
@@ -87,18 +80,15 @@ public class ModItems {
     public static Item infinity_drop;
     public static Item red_comb_heart;
     public static Item bee_drop;
-    public static Item eternal_singularity;
 
-    public static void register() {
-
-        if (Loader.isModLoaded("Avaritia")) {
-            demon_catalyst = new ItemBaseWithShadow("demon_catalyst");
-            heavenly_catalyst = new ItemBaseWithShadow("heavenly_catalyst");
-            neutron_star = new ItemBaseWithShadow("neutron_star");
-            catalyst_light = new ItemBaseWithShadow("catalyst_light");
-            catalyst_night = new ItemBaseWithShadow("catalyst_night");
+    public static void init() {
+        if (Loader.isModLoaded("avaritia")) {
+            demon_catalyst = new ItemBase("demon_catalyst");
+            heavenly_catalyst = new ItemBase("heavenly_catalyst");
+            neutron_star = new ItemBase("neutron_star");
+            catalyst_light = new ItemBase("catalyst_light");
+            catalyst_night = new ItemBase("catalyst_night");
             SINGULARITY = new ItemSingularity();
-            eternal_singularity = new ItemEternalSingularity();
             registerSingularities();
         }
 
@@ -211,24 +201,5 @@ public class ModItems {
         SINGULARITY.registerSingularity("icu17", 0xBC6815, 0x693502);
         SINGULARITY.registerSingularity("coal", 0x363636, 0x2b2b2b);
         SINGULARITY.registerSingularity("mortum", 0x898989, 0x515151);
-
     }
-
-    @SideOnly(Side.CLIENT)
-    public static void registerRender() {
-        MinecraftForgeClient.registerItemRenderer(ultima_processor, new RenderTransparentItem());
-        MinecraftForgeClient.registerItemRenderer(precious_module, new RenderTransparentItem());
-        MinecraftForgeClient.registerItemRenderer(precious_chip, new RenderTransparentItem());
-        MinecraftForgeClient.registerItemRenderer(bottle_dragon_essence, new RenderTransparentItem());
-
-        if (Loader.isModLoaded("Avaritia")) {
-            MinecraftForgeClient.registerItemRenderer(SINGULARITY, new FancyHaloRenderer());
-            MinecraftForgeClient.registerItemRenderer(demon_catalyst, new FancyHaloRenderer());
-            MinecraftForgeClient.registerItemRenderer(heavenly_catalyst, new FancyHaloRenderer());
-            MinecraftForgeClient.registerItemRenderer(neutron_star, new FancyHaloRenderer());
-            MinecraftForgeClient.registerItemRenderer(catalyst_night, new FancyHaloRenderer());
-            MinecraftForgeClient.registerItemRenderer(eternal_singularity, new CosmicItemRenderer());
-        }
-    }
-
 }

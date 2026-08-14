@@ -117,3 +117,4 @@ public class RegistryHandler {
         registry.register(itemBlock);
     }
 }
+

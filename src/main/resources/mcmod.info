@@ -3,13 +3,14 @@
     "modid": "extraitems",
     "name": "ExtraItems",
     "description": "Модификация, добавляющая кастомные предметы в игру.",
-    "version": "1.0.0",
-    "mcversion": "1.7.10",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
     "url": "https://leidcool.github.io/portfolio/",
     "updateUrl": "",
     "authorList": ["LeidCool"],
-    "credits": "TRC20: TELTefSwSuP4vMTTPtN6ApnVXZ1CtWcV8v, ERC20: 0xc9d91dc647398224d0697191fb916e4ac3817ebd, GRAM: UQCu7ny4i5AtXnGzts361-5209wNfGnSZiJZmboNbCzLaA0X",
+    "credits": "",
     "logoFile": "assets/extraitems/logo.png",
+    "screenshots": [],
     "dependencies": ["Avaritia"]
   }
 ]

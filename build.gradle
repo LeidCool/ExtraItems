@@ -1,50 +1,54 @@
 buildscript {
     repositories {
+        mavenCentral()
         maven {
             name = "forge"
-            url = "https://maven.minecraftforge.net/"
+            url = "https://maven.minecraftforge.net"
         }
     }
     dependencies {
-        classpath 'com.anatawa12.forge:ForgeGradle:1.2-1.1.+'
+        classpath("com.anatawa12.forge:ForgeGradle:2.3-1.0.+") {
+            changing = true
+        }
     }
 }
 
-plugins {
-    id 'java'
-    id 'idea'
+apply plugin: 'net.minecraftforge.gradle.forge'
+apply plugin: 'idea'
+
+version = "1.0.0"
+group = "com.leidcool"
+archivesBaseName = "extraitems"
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava {
+    sourceCompatibility = targetCompatibility = '1.8'
+    options.encoding = 'UTF-8'
 }
 
-apply plugin: 'forge'
-
-group = 'com.leidcool'
-version = '1.0.0'
-
 minecraft {
-    version = "1.7.10-10.13.4.1614-1.7.10"
+    version = "1.12.2-14.23.5.2847"
     runDir = "run"
+    mappings = "stable_39"
+}
+
+repositories {
+    maven { url "https://www.cursemaven.com" }
 }
 
 dependencies {
-    implementation fileTree(includes: ["*.jar"], dir: "libs")
+    // Avaritia 1.1x + CodeChickenLib (runtime gate for catalysts/singularities)
+    deobfCompile "curse.maven:avaritia-1-10-261348:3143349"
+    deobfCompile "curse.maven:codechicken-lib-1-8-242818:2779848"
 }
-
-compileJava {
-    options.encoding = "UTF-8"
-    sourceCompatibility = targetCompatibility = '1.8'
-}
-
-sourceCompatibility = targetCompatibility = '1.8'
 
 processResources {
-    duplicatesStrategy = DuplicatesStrategy.INCLUDE
-
     inputs.property "version", project.version
     inputs.property "mcversion", project.minecraft.version
 
     from(sourceSets.main.resources.srcDirs) {
         include 'mcmod.info'
-        expand 'version':project.version, 'mcversion':project.minecraft.version
+        expand 'version': project.version, 'mcversion': project.minecraft.version
     }
 
     from(sourceSets.main.resources.srcDirs) {
@@ -54,14 +58,7 @@ processResources {
 
 idea {
     module {
-        inheritOutputDirs = false
-        outputDir = file('build/classes/main/')
+        inheritOutputDirs = true
         excludeDirs += file('run')
-    }
-}
-
-sourceSets {
-    main {
-        output.setResourcesDir("build/classes/java/main/")
     }
 }

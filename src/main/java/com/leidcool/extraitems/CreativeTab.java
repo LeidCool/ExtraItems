@@ -2,12 +2,12 @@ package com.leidcool.extraitems;
 
 import com.leidcool.extraitems.common.block.ModBlocks;
 import com.leidcool.extraitems.common.item.ModItems;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
-
-import java.util.List;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.NonNullList;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class CreativeTab extends CreativeTabs {
     public static final CreativeTab INSTANCE = new CreativeTab();
@@ -17,20 +17,20 @@ public class CreativeTab extends CreativeTabs {
     }
 
     @Override
-    public Item getTabIconItem() {
-        return ModItems.infinite_matter;
+    @SideOnly(Side.CLIENT)
+    public ItemStack createIcon() {
+        return new ItemStack(ModItems.infinite_matter);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void displayAllReleventItems(List list) {
+    public void displayAllRelevantItems(NonNullList<ItemStack> list) {
         add(list, ModItems.demon_catalyst);
         add(list, ModItems.heavenly_catalyst);
         add(list, ModItems.neutron_star);
         add(list, ModItems.catalyst_light);
         add(list, ModItems.catalyst_night);
         add(list, ModItems.SINGULARITY);
-        add(list, ModItems.eternal_singularity);
 
         add(list, ModItems.natural_matter);
         add(list, ModItems.heavenly_matter);
@@ -111,9 +111,9 @@ public class CreativeTab extends CreativeTabs {
     }
 
     @SideOnly(Side.CLIENT)
-    private void add(List list, Item item) {
+    private void add(NonNullList<ItemStack> list, Item item) {
         if (item != null) {
-            item.getSubItems(item, this, list);
+            item.getSubItems(this, list);
         }
     }
 }
